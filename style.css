@@ -1,0 +1,209 @@
+/* ===== ARCANUM FINAL PRO CSS (HTML MATCHED) ===== */
+
+/* Reset */
+*{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --bg-deep:#0f0e0c;
+  --bg-surface:#161410;
+  --bg-panel:rgba(28,26,22,0.75);
+  --bg-hover:#242118;
+  --bg-accent:#2a251e;
+
+  --gold:#c9a84c;
+  --gold-dim:#8a6e30;
+  --gold-faint:rgba(201,168,76,0.08);
+
+  --text-primary:#e8e0cc;
+  --text-secondary:#a59880;
+  --text-muted:#5c5445;
+  --text-bright:#f2ead8;
+
+  --border:rgba(201,168,76,0.12);
+  --border-light:rgba(201,168,76,0.22);
+
+  --radius:6px;
+  --radius-lg:10px;
+  --sidebar-w:240px;
+}
+
+/* Body */
+body{
+  display:flex;
+  font-family:'Crimson Pro',serif;
+  background:radial-gradient(circle at 20% 20%,#1a1712,#0f0e0c 70%);
+  color:var(--text-primary);
+}
+
+/* Glow */
+body::after{
+  content:'';
+  position:fixed;
+  top:-100px;
+  right:-100px;
+  width:400px;
+  height:400px;
+  background:radial-gradient(circle,rgba(201,168,76,0.08),transparent);
+  filter:blur(60px);
+}
+
+/* Sidebar */
+.sidebar{
+  width:var(--sidebar-w);
+  height:100vh;
+  position:fixed;
+  background:var(--bg-surface);
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+}
+
+.sidebar-brand{
+  padding:1.5rem;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  gap:10px;
+}
+
+.brand-name{font-family:'IM Fell English';}
+
+/* Nav */
+.sidebar-nav{padding:1rem;}
+.nav-item{
+  display:flex;
+  gap:10px;
+  padding:.5rem;
+  border-radius:var(--radius);
+  color:var(--text-secondary);
+  transition:.2s;
+}
+.nav-item:hover{
+  background:var(--bg-hover);
+  color:var(--text-primary);
+}
+
+/* Main */
+.main{
+  margin-left:var(--sidebar-w);
+  padding:2rem;
+  width:100%;
+}
+
+/* Topbar */
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:2rem;
+}
+
+.page-title{
+  font-family:'IM Fell English';
+  font-size:1.6rem;
+}
+
+/* Search */
+.search-box{
+  display:flex;
+  align-items:center;
+  background:var(--bg-surface);
+  border:1px solid var(--border);
+  padding:.4rem .7rem;
+  border-radius:var(--radius);
+}
+
+/* Stats */
+.stats-row{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-bottom:2rem;
+}
+
+.stat-card{
+  background:var(--bg-panel);
+  border:1px solid var(--border);
+  padding:1rem;
+  border-radius:var(--radius-lg);
+  transition:.3s;
+}
+
+.stat-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 25px rgba(0,0,0,.5);
+}
+
+/* Panels */
+.panel{
+  background:var(--bg-panel);
+  backdrop-filter:blur(8px);
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:1rem;
+}
+
+/* Table */
+.orders-table{
+  width:100%;
+  border-collapse:collapse;
+}
+.orders-table td{
+  padding:.7rem;
+  border-bottom:1px solid var(--border);
+}
+.orders-table tr:hover{
+  background:var(--bg-hover);
+}
+
+/* Badges */
+.badge{
+  padding:3px 10px;
+  border-radius:20px;
+  font-size:.7rem;
+}
+.badge-success{background:#162018;color:#6dbb80;}
+.badge-pending{background:#1e1a0e;color:#c9a84c;}
+.badge-review{background:#1a1219;color:#b07dc0;}
+
+/* Layout */
+.two-col{
+  display:grid;
+  grid-template-columns:1fr 350px;
+  gap:16px;
+}
+
+/* Chart */
+.bar-chart{
+  display:flex;
+  align-items:flex-end;
+  height:120px;
+  gap:8px;
+}
+.bar{
+  width:100%;
+  max-width:30px;
+  height:var(--h);
+  background:var(--bg-accent);
+  border:1px solid var(--border);
+}
+
+/* Products */
+.product-item{
+  display:flex;
+  gap:10px;
+  padding:.5rem;
+  border-radius:var(--radius);
+  transition:.2s;
+}
+.product-item:hover{
+  transform:translateX(5px);
+  background:rgba(201,168,76,0.05);
+}
+
+.product-name{font-size:.85rem;}
+.product-meta{font-size:.7rem;color:var(--text-muted);}
+
+/* Responsive */
+@media(max-width:800px){
+  .sidebar{display:none;}
+  .main{margin-left:0;}
+}
